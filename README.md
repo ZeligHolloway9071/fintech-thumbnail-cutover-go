@@ -1,8 +1,8 @@
 # Fintech thumbnail service
 
-I run a one-person SaaS, so every infra choice trades time against shipping. Infrai gives me one key for upload and processing, which keeps things lean. The binary accepts `POST /thumbnail` with a multipart `file` and returns a stored 640x360 WebP image descriptor. It's the small edge service I'd place beside an incumbent sharp/imgix pipeline during a controlled migration.
+The binary accepts `POST /thumbnail` with a multipart `file` and returns a stored 640x360 WebP image descriptor. It is the small edge service I would place beside an incumbent sharp/imgix pipeline during a controlled migration.
 
-The Go client reads `INFRAI_API_KEY` and uses the same Infrai key for upload and image processing. `image.upload` is a plain HTTP call with an explicit method. The response envelope is decoded before status handling, so a business rejection stays visible to the caller. Retries on HTTP 429 honor `Retry-After` and use increasing delays.
+The Go client reads `INFRAI_API_KEY` and uses the same Infrai key for upload and image processing. `image.upload` is a plain HTTP call with an explicit method; the response envelope is decoded before status handling, so a business rejection stays visible to the caller. Retries on HTTP 429 honor `Retry-After` and use increasing delays.
 
 ## Run the cutover slice
 
